@@ -19,12 +19,14 @@ Extension of the Gas Emissions map prototype: a Django site where users pick a c
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt djangorestframework requests
+export SECRET_KEY=...       # any long random string
+export GEMINI_API_KEY=...   # Google Gemini API key
 python manage.py migrate
 python manage.py insertaremisiones
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/. The map scripts fetch the API from `http://127.0.0.1:8000`, so run the server on that port. The Gemini key is set inside `app/views.py`; move it to an environment variable before using the project.
+Open http://127.0.0.1:8000/. The map scripts fetch the API from `http://127.0.0.1:8000`, so run the server on that port. Required environment variables: `SECRET_KEY`, `GEMINI_API_KEY`.
 
 ## Credits
 

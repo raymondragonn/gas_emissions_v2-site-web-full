@@ -1,6 +1,7 @@
 from django.shortcuts import render
 #Mis importaciones - Richy
 import json
+import os
 import requests
 from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
@@ -46,7 +47,7 @@ def get_gemini_answer(request):
             if not question:
                 return JsonResponse({'error': 'La pregunta es obligatoria'}, status=400)
 
-            api_url = "https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent?key=AIzaSyB-BPYppGfIWDCZuiDSRrQpJdNKxO-RRP0"
+            api_url = "https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent?key=" + os.environ.get('GEMINI_API_KEY', '')
             headers = {
                 'Content-Type': 'application/json',
             }
